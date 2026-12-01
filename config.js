@@ -1,7 +1,7 @@
 // Firebase > Proje ayarlari > Uygulamalariniz > kasa-web > "Config" bolumundeki apiKey degerini
 // asagidaki BURAYA yazan yere yapistirin. Diger alanlar hazir.
 window.FIREBASE_CONFIG = {
-  apiKey: "BURAYA",
+  apiKey: "a9lQafx77cafSXl4JJkXxbB4Jp22",
   authDomain: "highroom-kasa.firebaseapp.com",
   projectId: "highroom-kasa",
   storageBucket: "highroom-kasa.firebasestorage.app",
