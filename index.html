@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>High Room Kasa</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kasa">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
@@ -281,7 +289,7 @@ details.adv summary{cursor:pointer;font-weight:800;color:var(--neonD);font-size:
    Firebase web yapilandirmasi config.js dosyasindan okunur.
    Veri guvenligi Firestore kurallariyla saglanir. */
 const FIREBASE_CONFIG = window.FIREBASE_CONFIG || {apiKey:"BURAYA"};
-const SURUM = '2026-12-02b';
+const SURUM = '2026-12-02c';
 const KDV_ORANI = 0.20;
 const BOSTA_CIKIS_DK = 30;
 
@@ -763,6 +771,7 @@ function basla(){
   $('#fab').onclick=()=>formAc();
 }
 basla();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script>
 </body>
 </html>
