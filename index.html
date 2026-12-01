@@ -254,13 +254,12 @@ details.adv[open] summary::before{content:"−"}
     <div class="logo"><i>H</i><b>High Room Kasa</b></div>
     <h1 class="disp">Giriş</h1>
     <p>Bu alan yalnızca yetkili hesaba açıktır.</p>
-    <label class="f" for="gmail">E-posta</label>
-    <input class="in" id="gmail" type="email" autocomplete="username" required>
+    <label class="f" for="gmail">Kullanıcı adı</label>
+    <input class="in" id="gmail" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
     <label class="f" for="gpass">Şifre</label>
     <input class="in" id="gpass" type="password" autocomplete="current-password" required>
     <div class="err" id="gerr"></div>
     <button class="btn p w" type="submit" id="gbtn">Giriş yap</button>
-    <button class="lnk" type="button" id="gres">Şifremi unuttum</button>
   </form>
 </div>
 
@@ -287,8 +286,9 @@ details.adv[open] summary::before{content:"−"}
    Firebase web yapilandirmasi config.js dosyasindan okunur.
    Veri guvenligi Firestore kurallariyla saglanir. */
 const FIREBASE_CONFIG = window.FIREBASE_CONFIG || {apiKey:"BURAYA"};
-const SURUM = '2026-12-02d';
+const SURUM = '2026-12-02e';
 const KDV_ORANI = 0.20;
+const KULLANICI_ALANI = '@kasa.highroomdigital.com';
 const BOSTA_CIKIS_DK = 30;
 
 /* ================= YARDIMCI ================= */
@@ -800,15 +800,14 @@ function basla(){
   firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();
   auth.setPersistence(firebase.auth.Auth.Persistence.SESSION).catch(()=>{});
   auth.onAuthStateChanged(u=>{
-    if(u){$('#giris').classList.add('hide');$('#app').classList.remove('hide');$('#umail').textContent=u.email||'';bosSay();dinle();ciz()}
+    if(u){$('#giris').classList.add('hide');$('#app').classList.remove('hide');$('#umail').textContent=(u.email||'').replace(KULLANICI_ALANI,'');bosSay();dinle();ciz()}
     else{unsub.forEach(f=>f());unsub=[];S.k=[];S.kisi=[];S.tek=[];S.tekAcilan=new Set();S.yuk={k:0,kisi:0,tek:0,ayar:0};$('#app').classList.add('hide');$('#giris').classList.remove('hide');$('#modal').innerHTML=''}
   });
   $('#gform').onsubmit=async e=>{e.preventDefault();$('#gerr').textContent='';$('#gbtn').disabled=true;
-    try{await auth.signInWithEmailAndPassword($('#gmail').value.trim(),$('#gpass').value)}
-    catch(er){$('#gerr').textContent={'auth/invalid-credential':'E-posta veya şifre hatalı.','auth/wrong-password':'E-posta veya şifre hatalı.','auth/user-not-found':'E-posta veya şifre hatalı.','auth/too-many-requests':'Çok fazla deneme yapıldı, biraz bekle.','auth/network-request-failed':'İnternet bağlantısı yok.'}[er.code]||'Giriş yapılamadı.'}
+    const ka=$('#gmail').value.trim().toLocaleLowerCase('tr').replace(/ı/g,'i');
+    try{await auth.signInWithEmailAndPassword(ka.includes('@')?ka:ka+KULLANICI_ALANI,$('#gpass').value)}
+    catch(er){$('#gerr').textContent={'auth/invalid-credential':'Kullanıcı adı veya şifre hatalı.','auth/wrong-password':'Kullanıcı adı veya şifre hatalı.','auth/user-not-found':'Kullanıcı adı veya şifre hatalı.','auth/invalid-email':'Kullanıcı adı geçersiz.','auth/too-many-requests':'Çok fazla deneme yapıldı, biraz bekle.','auth/network-request-failed':'İnternet bağlantısı yok.'}[er.code]||'Giriş yapılamadı.'}
     finally{$('#gbtn').disabled=false;$('#gpass').value=''}};
-  $('#gres').onclick=async()=>{const m=$('#gmail').value.trim();if(!m){$('#gerr').textContent='Önce e-posta adresini yaz.';return}
-    try{await auth.sendPasswordResetEmail(m)}catch(e){}$('#gerr').textContent='Hesap varsa şifre sıfırlama bağlantısı e-postana gönderildi.'};
   $('#fab').onclick=()=>formAc();
 }
 basla();
